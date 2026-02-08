@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Practice</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background: #f0f4f8; }
+        .correct { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+        .incorrect { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+        .answer-input { transition: all 0.3s ease; }
+        .answer-input:focus { box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3); }
+        .correction-text { font-size: 0.8rem; margin-top: 2px; }
+        .section-header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); }
+        .hint-text { color: #6b7280; font-style: italic; font-size: 0.85rem; }
+        .exercise-card { border-left: 4px solid transparent; transition: border-color 0.3s; }
+        .exercise-card.was-correct { border-left-color: #10b981; }
+        .exercise-card.was-incorrect { border-left-color: #ef4444; }
+        .score-badge { transition: all 0.3s ease; }
+        .nav-btn { scroll-behavior: smooth; }
+        @media (max-width: 640px) {
+            .answer-input { width: 100% !important; }
+        }
+        .progress-ring { transition: stroke-dashoffset 0.5s ease; }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white py-8 px-4 shadow-lg">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">📘 English Grammar Practice</h1>
+            <p class="text-indigo-100 text-sm md:text-base">80 interactive exercises with auto-correction</p>
+            <div class="flex flex-wrap justify-center gap-3 mt-5">
+                <a href="#section1" class="btn btn-sm btn-ghost bg-white/20 hover:bg-white/30 text-white border-0">1. Which vs. That</a>
+                <a href="#section2" class="btn btn-sm btn-ghost bg-white/20 hover:bg-white/30 text-white border-0">2. Must / Mustn't</a>
+                <a href="#section3" class="btn btn-sm btn-ghost bg-white/20 hover:bg-white/30 text-white border-0">3. Have to / Don't have to</a>
+                <a href="#section4" class="btn btn-sm btn-ghost bg-white/20 hover:bg-white/30 text-white border-0">4. -ing vs. -ed</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overall Score Bar -->
+    <div class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b">
+        <div class="max-w-4xl mx-auto px-4 py-2 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <span class="text-sm font-semibold text-gray-600">Overall Score:</span>
+                <span id="overallScore" class="badge badge-lg badge-primary font-bold">0 / 80</span>
+                <span id="overallPercent" class="text-sm text-gray-500">(0%)</span>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="checkAll()" class="btn btn-sm btn-primary">✓ Check All</button>
+                <button onclick="resetAll()" class="btn btn-sm btn-ghost">↺ Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 space-y-12">
+
+        <!-- ==================== SECTION 1: Which vs. That ==================== -->
+        <section id="section1">
+            <div class="bg-blue-50 rounded-2xl p-6 mb-6 border border-blue-200">
+                <div class="flex items-center justify-between flex-wrap gap-3">
+                    <div>
+                        <h2 class="text-2xl font-bold text-blue-800 flex items-center gap-2">
+                            <span class="text-3xl">1️⃣</span> Which vs. That
+                        </h2>
+                        <p class="text-blue-600 text-sm mt-1">Fill in <strong>which</strong> or <strong>that</strong>. Remember: <em>"That defines, which describes (with commas)."</em></p>
+                    </div>
+                    <div class="text-right">
+                        <span id="score1" class="badge badge-lg badge-info font-bold score-badge">0 / 20</span>
+                        <br><button onclick="checkSection('s1')" class="btn btn-xs btn-info mt-1">Check Section</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3" id="s1-exercises">
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: Must / Mustn't ==================== -->
+        <section id="section2">
+            <div class="bg-red-50 rounded-2xl p-6 mb-6 border border-red-200">
+                <div class="flex items-center justify-between flex-wrap gap-3">
+                    <div>
+                        <h2 class="text-2xl font-bold text-red-800 flex items-center gap-2">
+                            <span class="text-3xl">2️⃣</span> Must / Mustn't + Verb
+                        </h2>
+                        <p class="text-red-600 text-sm mt-1">Fill in <strong>must</strong> or <strong>mustn't</strong> + the correct verb. <em>Must = necessary / Mustn't = forbidden.</em></p>
+                    </div>
+                    <div class="text-right">
+                        <span id="score2" class="badge badge-lg badge-error font-bold score-badge">0 / 20</span>
+                        <br><button onclick="checkSection('s2')" class="btn btn-xs btn-error mt-1">Check Section</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3" id="s2-exercises">
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: Have to / Don't have to ==================== -->
+        <section id="section3">
+            <div class="bg-amber-50 rounded-2xl p-6 mb-6 border border-amber-200">
+                <div class="flex items-center justify-between flex-wrap gap-3">
+                    <div>
+                        <h2 class="text-2xl font-bold text-amber-800 flex items-center gap-2">
+                            <span class="text-3xl">3️⃣</span> Have to / Don't have to + Verb
+                        </h2>
+                        <p class="text-amber-600 text-sm mt-1">Fill in the correct form of <strong>have to</strong> or <strong>don't have to</strong> + verb. <em>Have to = obligation / Don't have to = not necessary.</em></p>
+                    </div>
+                    <div class="text-right">
+                        <span id="score3" class="badge badge-lg badge-warning font-bold score-badge">0 / 20</span>
+                        <br><button onclick="checkSection('s3')" class="btn btn-xs btn-warning mt-1">Check Section</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3" id="s3-exercises">
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 4: -ing vs. -ed ==================== -->
+        <section id="section4">
+            <div class="bg-emerald-50 rounded-2xl p-6 mb-6 border border-emerald-200">
+                <div class="flex items-center justify-between flex-wrap gap-3">
+                    <div>
+                        <h2 class="text-2xl font-bold text-emerald-800 flex items-center gap-2">
+                            <span class="text-3xl">4️⃣</span> Participial Adjectives: -ing vs. -ed
+                        </h2>
+                        <p class="text-emerald-600 text-sm mt-1">Choose the correct form. <em>-ing = describes the cause / -ed = describes the feeling.</em></p>
+                    </div>
+                    <div class="text-right">
+                        <span id="score4" class="badge badge-lg badge-success font-bold score-badge">0 / 20</span>
+                        <br><button onclick="checkSection('s4')" class="btn btn-xs btn-success mt-1">Check Section</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3" id="s4-exercises">
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="bg-gray-800 text-gray-300 py-6 px-4 mt-12 text-center text-sm">
+        <p>Sources: <em>The Farlex Grammar Book</em> (Peter Herring) · <em>Oxford Modern English Grammar</em> (Bas Aarts) · <em>MUC Lecture 2022</em></p>
+        <p class="mt-1 text-gray-500">Interactive Grammar Practice Tool</p>
+    </div>
+
+<script>
+// ===================== EXERCISE DATA =====================
+
+const exercises = {
+    s1: [
+        { before: "The car ", after: " hit the tree was speeding.", answer: "that", hint: "Restrictive: which car?" },
+        { before: "My laptop, ", after: " I bought last year, is already broken.", answer: "which", hint: "Non-restrictive: extra info, commas" },
+        { before: "She wore the dress ", after: " her mother made for her.", answer: "that", hint: "Restrictive: identifies the dress" },
+        { before: "The restaurant, ", after: " opened last month, has great reviews.", answer: "which", hint: "Non-restrictive: extra info, commas" },
+        { before: "Is this the book ", after: " you were talking about?", answer: "that", hint: "Restrictive: identifies the book" },
+        { before: "His new car, ", after: " cost over €50,000, broke down yesterday.", answer: "which", hint: "Non-restrictive: extra info, commas" },
+        { before: "The students ", after: " passed the exam will graduate in June.", answer: "that", hint: "Restrictive: which students?" },
+        { before: "The Eiffel Tower, ", after: " was built in 1889, attracts millions of visitors.", answer: "which", hint: "Non-restrictive: extra info about a known landmark" },
+        { before: "I need a phone ", after: " has a good camera.", answer: "that", hint: "Restrictive: what kind of phone?" },
+        { before: "Her latest novel, ", after: " was published in March, became a bestseller.", answer: "which", hint: "Non-restrictive: extra info, commas" },
+        { before: "The dog ", after: " bit the postman has been taken away.", answer: "that", hint: "Restrictive: which dog?" },
+        { before: "The meeting, ", after: " lasted three hours, was very productive.", answer: "which", hint: "Non-restrictive: extra info, commas" },
+        { before: "Can you show me the email ", after: " you received this morning?", answer: "that", hint: "Restrictive: identifies the email" },
+        { before: "My sister's house, ", after: " overlooks the lake, is beautiful.", answer: "which", hint: "Non-restrictive: extra info, commas" },
+        { before: "The flight ", after: " leaves at 6 am is always fully booked.", answer: "that", hint: "Restrictive: which flight?" },
+        { before: "The old bridge, ", after: " was built in 1850, is now a protected monument.", answer: "which", hint: "Non-restrictive: extra info, commas" },
+        { before: "She is the only candidate ", after: " speaks all three languages.", answer: "that", hint: "After 'only' → use that" },
+        { before: "His excuse, ", after: " nobody believed, was quite creative.", answer: "which", hint: "Non-restrictive: extra info, commas" },
+        { before: "Where is the report ", after: " I left on my desk?", answer: "that", hint: "Restrictive: identifies the report" },
+        { before: "The company's new policy, ", after: " takes effect next month, will affect all employees.", answer: "which", hint: "Non-restrictive: extra info, commas" }
+    ],
+
+    s2: [
+        { before: "This letter is private. You ", after: " it a secret.", answer: "must keep", hint: "Verb: keep — necessary to do" },
+        { before: "The bins are full. You ", after: " any more rubbish in here.", answer: "mustn't throw", hint: "Verb: throw — forbidden" },
+        { before: "The doctor said I ", after: " sugary food for a month.", answer: "mustn't eat", hint: "Verb: eat — forbidden" },
+        { before: "It's getting very late. I ", after: " home now.", answer: "must go", hint: "Verb: go — necessary" },
+        { before: "The children are alone. Somebody ", after: " them.", answer: "must look after", hint: "Verb: look after — necessary" },
+        { before: "This is a company phone. You ", after: " it for personal calls.", answer: "mustn't use", hint: "Verb: use — forbidden" },
+        { before: "I've found out something important. I ", after: " Sarah immediately.", answer: "must tell", hint: "Verb: tell — necessary" },
+        { before: "It's a formal event. You ", after: " late.", answer: "mustn't be", hint: "Verb: be — forbidden" },
+        { before: "You look exhausted after that flight. You ", after: " been travelling all day.", answer: "must have", hint: "Verb: have — logical deduction" },
+        { before: "This is a library. You ", after: " any noise.", answer: "mustn't make", hint: "Verb: make — forbidden" },
+        { before: "I promised to call her tomorrow. I ", after: " to do it.", answer: "must remember", hint: "Verb: remember — necessary" },
+        { before: "The water is contaminated. You ", after: " it.", answer: "mustn't drink", hint: "Verb: drink — forbidden" },
+        { before: "Your passport expires next week. You ", after: " it renewed.", answer: "must get", hint: "Verb: get — necessary" },
+        { before: "This area is restricted. You ", after: " without permission.", answer: "mustn't enter", hint: "Verb: enter — forbidden" },
+        { before: "The exam is tomorrow. We ", after: " tonight.", answer: "must study", hint: "Verb: study — necessary" },
+        { before: "It's a secret surprise party. You ", after: " Tom about it.", answer: "mustn't tell", hint: "Verb: tell — forbidden" },
+        { before: "We're running out of time. We ", after: " .", answer: "must hurry", hint: "Verb: hurry — necessary" },
+        { before: "These documents are confidential. You ", after: " them to anyone.", answer: "mustn't show", hint: "Verb: show — forbidden" },
+        { before: "You have a beautiful voice. You ", after: " a singing course.", answer: "must take", hint: "Verb: take — recommendation" },
+        { before: "The road is icy. You ", after: " too fast.", answer: "mustn't drive", hint: "Verb: drive — forbidden" }
+    ],
+
+    s3: [
+        { before: "Robert can't come out this evening. He ", after: " late. (work)", answer: "has to work", hint: "he → has to + verb" },
+        { before: "I'm not working tomorrow, so I ", after: " early. (get up)", answer: "don't have to get up", hint: "Not necessary → don't have to" },
+        { before: "Last week Tina broke her arm and ", after: " to hospital. (go)", answer: "had to go", hint: "Past → had to + verb" },
+        { before: "Karen ", after: " on Saturdays. She's free. (work)", answer: "doesn't have to work", hint: "Not necessary → doesn't have to" },
+        { before: "It's a free museum. You ", after: " anything to go in. (pay)", answer: "don't have to pay", hint: "Not necessary → don't have to" },
+        { before: "My eyesight is bad. I ", after: " glasses for reading. (wear)", answer: "have to wear", hint: "Obligation → have to + verb" },
+        { before: "We nearly missed the bus. We ", after: " to catch it. (run)", answer: "had to run", hint: "Past → had to + verb" },
+        { before: "You can take your time. You ", after: " right now. (decide)", answer: "don't have to decide", hint: "Not necessary → don't have to" },
+        { before: "Jane ", after: " a lot for her work. It's part of her job. (travel)", answer: "has to travel", hint: "External fact → has to + verb" },
+        { before: "It's a casual office. You ", after: " a suit. (wear)", answer: "don't have to wear", hint: "Not necessary → don't have to" },
+        { before: "The bus was late yesterday. How long ", after: " ? (you / wait)", answer: "did you have to wait", hint: "Past question → did … have to + verb" },
+        { before: "We couldn't repair the car, so we ", after: " a new one. (buy)", answer: "had to buy", hint: "Past → had to + verb" },
+        { before: "It's an optional meeting. You ", after: " if you don't want to. (come)", answer: "don't have to come", hint: "Not necessary → don't have to" },
+        { before: "Joe starts work at 5 am, which means he ", after: " at four. (get up)", answer: "has to get up", hint: "External fact → has to + verb" },
+        { before: "There was nobody to help me. I ", after: " everything by myself. (do)", answer: "had to do", hint: "Past → had to + verb" },
+        { before: "The food is included in the price. You ", after: " extra for meals. (pay)", answer: "don't have to pay", hint: "Not necessary → don't have to" },
+        { before: "My car broke down. I might ", after: " a taxi. (take)", answer: "have to take", hint: "might + have to + verb" },
+        { before: "I couldn't find the street. I ", after: " somebody for directions. (ask)", answer: "had to ask", hint: "Past → had to + verb" },
+        { before: "Sophie loves weekends because she ", after: " early. (get up)", answer: "doesn't have to get up", hint: "Not necessary → doesn't have to" },
+        { before: "The parking is free here. You ", after: " a ticket. (buy)", answer: "don't have to buy", hint: "Not necessary → don't have to" }
+    ],
+
+    s4: [
+        { before: "Jane doesn't enjoy her job. She's ", after: " because every day is the same.", answer: "bored", hint: "How does Jane feel? → -ed", root: "bore" },
+        { before: "The lecture was so ", after: " that I fell asleep.", answer: "boring", hint: "What was the lecture like? (cause) → -ing", root: "bore" },
+        { before: "I was ", after: " when I heard the news. I didn't expect it at all.", answer: "surprised", hint: "How did you feel? → -ed", root: "surprise" },
+        { before: "It was a really ", after: " experience. Everybody was in shock.", answer: "terrifying", hint: "What was the experience like? (cause) → -ing", root: "terrify" },
+        { before: "The movie was ", after: " . We expected it to be much better.", answer: "disappointing", hint: "What was the movie like? (cause) → -ing", root: "disappoint" },
+        { before: "I'm very ", after: " in learning Japanese.", answer: "interested", hint: "How do you feel? → -ed", root: "interest" },
+        { before: "The children were ", after: " about going to Disneyland.", answer: "excited", hint: "How did the children feel? → -ed", root: "excite" },
+        { before: "She's a very ", after: " person. She knows a lot and has travelled everywhere.", answer: "interesting", hint: "What is she like? (effect on others) → -ing", root: "interest" },
+        { before: "I've been working all day and now I'm completely ", after: " .", answer: "exhausted", hint: "How do you feel? → -ed", root: "exhaust" },
+        { before: "The teacher's explanation was very ", after: " . Nobody understood it.", answer: "confusing", hint: "What was the explanation like? (cause) → -ing", root: "confuse" },
+        { before: "Do you easily get ", after: " when you speak in public?", answer: "embarrassed", hint: "How do you feel? → -ed", root: "embarrass" },
+        { before: "She's made ", after: " progress. I can't believe how fast she's learning!", answer: "amazing", hint: "What kind of progress? (effect) → -ing", root: "amaze" },
+        { before: "The kitchen hadn't been cleaned for ages. It was really ", after: " .", answer: "disgusting", hint: "What was the kitchen like? (cause) → -ing", root: "disgust" },
+        { before: "I didn't find the situation funny. I was not ", after: " .", answer: "amused", hint: "How did you feel? → -ed", root: "amuse" },
+        { before: "Steve can be very ", after: " . He's great at telling funny stories.", answer: "amusing", hint: "What is Steve like? (effect on others) → -ing", root: "amuse" },
+        { before: "There's no need to get ", after: " just because I'm a few minutes late.", answer: "annoyed", hint: "How do you feel? → -ed", root: "annoy" },
+        { before: "I'm starting a new job next week. I'm very ", after: " about it.", answer: "excited", hint: "How do you feel? → -ed", root: "excite" },
+        { before: "The news was ", after: " . Everyone was horrified.", answer: "shocking", hint: "What was the news like? (cause) → -ing", root: "shock" },
+        { before: "Why do you always look so ", after: " ? Is your life really that dull?", answer: "bored", hint: "How do you look/feel? → -ed", root: "bore" },
+        { before: "He's one of the most ", after: " people I've ever met. He never stops talking.", answer: "boring", hint: "What is he like? (effect on others) → -ing", root: "bore" }
+    ]
+};
+
+// ===================== RENDER EXERCISES =====================
+
+function renderExercises() {
+    const colors = { s1: 'blue', s2: 'red', s3: 'amber', s4: 'emerald' };
+    const nums = { s1: 1, s2: 2, s3: 3, s4: 4 };
+
+    for (const [section, items] of Object.entries(exercises)) {
+        const container = document.getElementById(`${section}-exercises`);
+        items.forEach((ex, i) => {
+            const globalNum = (nums[section] - 1) * 20 + i + 1;
+            const inputWidth = Math.max(ex.answer.length * 11, 120);
+            const div = document.createElement('div');
+            div.className = `exercise-card bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow`;
+            div.id = `${section}-q${i}`;
+            div.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-${colors[section]}-100 text-${colors[section]}-700 flex items-center justify-center font-bold text-sm">${i + 1}</span>
+                    <div class="flex-1">
+                        <p class="text-gray-800 leading-relaxed flex flex-wrap items-center gap-1">
+                            <span>${ex.before}</span>
+                            <input
+                                type="text"
+                                id="${section}-input${i}"
+                                class="answer-input inline-block border-2 border-gray-300 rounded-lg px-3 py-1 text-center font-semibold focus:outline-none focus:border-indigo-400"
+                                style="width: ${inputWidth}px; min-width: 120px;"
+                                data-answer="${ex.answer}"
+                                data-section="${section}"
+                                data-index="${i}"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="..."
+                                onkeydown="if(event.key==='Enter'){checkSingle('${section}',${i})}"
+                            />
+                            <span>${ex.after}</span>
+                        </p>
+                        <div class="flex items-center justify-between mt-2">
+                            <p class="hint-text">💡 ${ex.hint}</p>
+                            <div id="${section}-feedback${i}" class="correction-text font-medium"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+}
+
+// ===================== CHECK LOGIC =====================
+
+function normalize(str) {
+    return str.trim().toLowerCase().replace(/\s+/g, ' ').replace(/['']/g, "'");
+}
+
+function checkSingle(section, index) {
+    const input = document.getElementById(`${section}-input${index}`);
+    const feedback = document.getElementById(`${section}-feedback${index}`);
+    const card = document.getElementById(`${section}-q${index}`);
+    const correctAnswer = input.dataset.answer;
+    const userAnswer = normalize(input.value);
+    const expected = normalize(correctAnswer);
+
+    if (!userAnswer) {
+        input.classList.remove('correct', 'incorrect');
+        card.classList.remove('was-correct', 'was-incorrect');
+        feedback.innerHTML = '';
+        return null;
+    }
+
+    // Accept alternative valid answers
+    const alternates = getAlternates(section, index, expected);
+    const isCorrect = alternates.some(alt => userAnswer === alt);
+
+    input.classList.remove('correct', 'incorrect');
+    card.classList.remove('was-correct', 'was-incorrect');
+
+    if (isCorrect) {
+        input.classList.add('correct');
+        card.classList.add('was-correct');
+        feedback.innerHTML = '<span class="text-green-600">✅ Correct!</span>';
+    } else {
+        input.classList.add('incorrect');
+        card.classList.add('was-incorrect');
+        feedback.innerHTML = `<span class="text-red-600">❌ Answer: <strong>${correctAnswer}</strong></span>`;
+    }
+
+    return isCorrect;
+}
+
+function getAlternates(section, index, expected) {
+    const alts = [expected];
+    // Add common acceptable variations
+    if (expected === "must have") alts.push("must've");
+    if (expected === "has to work") alts.push("has to work late");
+    if (expected === "had to go") alts.push("had to go to hospital");
+    if (expected === "had to run") alts.push("had to run to catch it");
+    if (expected === "have to take") alts.push("have to take a taxi");
+    if (expected === "had to ask") alts.push("had to ask somebody for directions");
+    if (expected === "had to buy") alts.push("had to buy a new one");
+    if (expected === "had to do") alts.push("had to do everything by myself");
+    // Allow "must not" for "mustn't"
+    if (expected.includes("mustn't")) alts.push(expected.replace("mustn't", "must not"));
+    if (expected.includes("don't have to")) alts.push(expected.replace("don't have to", "do not have to"));
+    if (expected.includes("doesn't have to")) alts.push(expected.replace("doesn't have to", "does not have to"));
+    return alts;
+}
+
+function checkSection(section) {
+    let correct = 0;
+    let total = exercises[section].length;
+    for (let i = 0; i < total; i++) {
+        const result = checkSingle(section, i);
+        if (result === true) correct++;
+    }
+    const sectionNum = { s1: 1, s2: 2, s3: 3, s4: 4 }[section];
+    document.getElementById(`score${sectionNum}`).textContent = `${correct} / ${total}`;
+    updateOverallScore();
+    return correct;
+}
+
+function checkAll() {
+    ['s1', 's2', 's3', 's4'].forEach(s => checkSection(s));
+}
+
+function updateOverallScore() {
+    let totalCorrect = 0;
+    let totalQuestions = 80;
+
+    ['s1', 's2', 's3', 's4'].forEach((section, idx) => {
+        let correct = 0;
+        exercises[section].forEach((_, i) => {
+            const input = document.getElementById(`${section}-input${i}`);
+            if (input.classList.contains('correct')) correct++;
+        });
+        totalCorrect += correct;
+        document.getElementById(`score${idx + 1}`).textContent = `${correct} / ${exercises[section].length}`;
+    });
+
+    document.getElementById('overallScore').textContent = `${totalCorrect} / ${totalQuestions}`;
+    const pct = Math.round((totalCorrect / totalQuestions) * 100);
+    document.getElementById('overallPercent').textContent = `(${pct}%)`;
+
+    // Color the badge based on score
+    const badge = document.getElementById('overallScore');
+    badge.classList.remove('badge-primary', 'badge-success', 'badge-warning', 'badge-error');
+    if (pct >= 80) badge.classList.add('badge-success');
+    else if (pct >= 50) badge.classList.add('badge-warning');
+    else if (pct > 0) badge.classList.add('badge-error');
+    else badge.classList.add('badge-primary');
+}
+
+function resetAll() {
+    if (!confirm('Reset all answers? This cannot be undone.')) return;
+
+    document.querySelectorAll('.answer-input').forEach(input => {
+        input.value = '';
+        input.classList.remove('correct', 'incorrect');
+    });
+
+    document.querySelectorAll('.exercise-card').forEach(card => {
+        card.classList.remove('was-correct', 'was-incorrect');
+    });
+
+    document.querySelectorAll('[id$="-feedback"]').forEach(el => {
+        if (el.id.match(/s\d-feedback\d/)) el.innerHTML = '';
+    });
+
+    for (let i = 1; i <= 4; i++) {
+        document.getElementById(`score${i}`).textContent = `0 / 20`;
+    }
+    document.getElementById('overallScore').textContent = '0 / 80';
+    document.getElementById('overallPercent').textContent = '(0%)';
+    document.getElementById('overallScore').classList.remove('badge-success', 'badge-warning', 'badge-error');
+    document.getElementById('overallScore').classList.add('badge-primary');
+}
+
+// ===================== INIT =====================
+renderExercises();
+</script>
+
+</body>
+</html>
